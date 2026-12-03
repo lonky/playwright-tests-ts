@@ -8,7 +8,7 @@ test('Open new tab', async ({ page, context }) => {
     await page.getByRole('link', { name: 'Click Here'}).click();
     const newPage = await pagePromise;
 
-    await expect(newPage.getByRole('title', { name: 'New Window'}));
+    await expect(newPage.getByRole('heading', { name: 'New Window' }));
 });
 
 test('Click hover image', async ({ page, context }) => {
@@ -16,7 +16,7 @@ test('Click hover image', async ({ page, context }) => {
     await page.getByRole('img', { name: 'User Avatar' }).nth(1).hover();
     await page.getByRole('link', { name: 'View profile'}).click();
 
-    await expect(page.url()).toContain('users/2');
+    await expect(page).toHaveURL(/users\/2/);
 });
 
 test('Press Tab key', async ({ page }) => {
