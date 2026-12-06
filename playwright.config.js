@@ -38,17 +38,31 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+      testIgnore: '**/problem-user.spec.js',
     },
 
     {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+        name: 'setup-problem',
+        testDir: '.',
+        testMatch: '**/global-setup.js',
     },
 
     {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+        name: 'problem-tests',
+        testMatch: '**/problem-user.spec.js',
+        use: { storageState: 'problem-user-state.json' },
+        dependencies: ['setup-problem'],
     },
+
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
+
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
 
     /* Test against mobile viewports. */
     // {
@@ -78,4 +92,3 @@ export default defineConfig({
   //   reuseExistingServer: !process.env.CI,
   // },
 });
-
